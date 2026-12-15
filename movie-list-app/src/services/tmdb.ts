@@ -7,7 +7,7 @@ export const IMAGE_BASE_URL = 'https://tmdb.org';
 export const searchMovies = async (query: string): Promise<Movie[]> => {
   if (!query.trim()) return [];
   const response = await fetch(
-    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}&language=he-IL`
+    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`
   );
   const data = await response.json();
   return data.results || [];
