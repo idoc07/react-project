@@ -23,16 +23,17 @@ export default function App() {
 
   return (
     <div style={{ padding: '20px' }}>
-      <form onSubmit={handleSearch}>
+      <form className='search-movie' onSubmit={handleSearch}>
         <input
+          className='search-movie-input'
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search for a movie..."
         />
-        <button type="submit">Search</button>
+        <button className='search-movie-button' type="submit">Search</button>
       </form>
 
-      <h2>Search results</h2>
+      <h2 className='search-results-title'>Search results</h2>
       <div className='search-results' style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
         {results.map((movie) => (
           <div className='movie-details' key={movie.id} style={{ width: '200px' }}>
@@ -46,24 +47,24 @@ export default function App() {
         ))}
       </div>
 
-      <h2>Your personal list ({watchlist.length})</h2>
+      <h2 className='personal-list-title'>Your personal list ({watchlist.length})</h2>
       {watchlist.map((movie) => (
-        <div key={movie.id}>
+        <div className='movie-from-list' key={movie.id}>
           <span>{movie.title} | Your rating: {movie.userRating ?? 'Not yet rated'} </span>
           {[1, 2, 3, 4, 5].map((star) => (
-            <button key={star} onClick={() => rateMovie(movie.id, star)}>
+            <button className='rating-button' key={star} onClick={() => rateMovie(movie.id, star)}>
               {star}★
             </button>
           ))}
-          <button onClick={() => removeMovie(movie.id)}>Remove</button>
+          <button className='remove-button' onClick={() => removeMovie(movie.id)}>Remove</button>
         </div>
       ))}
 
       {selectedReviews.length > 0 && (
-        <div>
-          <h3>Reviews</h3>
+        <div className='movie-reviews'>
+          <h3 className='reviews-title'>Reviews</h3>
           {selectedReviews.map((rev) => (
-            <p key={rev.id}><strong>{rev.author}:</strong> {rev.content.slice(0, 200)}...</p>
+            <p className='review' key={rev.id}><strong className='author-name'>{rev.author}:</strong><span className='review-content'>{rev.content.slice(0, 200)}</span>... <strong className='link-to-review'>{rev.url}</strong></p>
           ))}
         </div>
       )}

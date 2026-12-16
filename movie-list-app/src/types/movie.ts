@@ -12,6 +12,7 @@ export interface Review {
   author: string;
   content: string;
   created_at: string;
+  url: string;
 }
 
 export interface WatchlistMovie extends Movie {

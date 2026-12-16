@@ -19,5 +19,6 @@ export const getMovieReviews = async (movieId: number): Promise<Review[]> => {
     `${BASE_URL}/movie/${movieId}/reviews?api_key=${API_KEY}`
   );
   const data = await response.json();
+  console.log(data);
   return data.results || [];
 };
