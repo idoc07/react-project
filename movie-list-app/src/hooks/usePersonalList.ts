@@ -1,33 +1,33 @@
 import { useState, useEffect } from 'react';
-import type { Movie, WatchlistMovie } from '../types/movie';
+import type { Movie, PersonalListMovie } from '../types/movie';
 
-const STORAGE_KEY = 'my_movie_watchlist';
+const STORAGE_KEY = 'my_movie_personal_list';
 
-export function useWatchlist() {
-  const [watchlist, setWatchlist] = useState<WatchlistMovie[]>(() => {
+export function usePersonalList() {
+  const [personalList, PersonalList] = useState<PersonalListMovie[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(watchlist));
-  }, [watchlist]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(personalList));
+  }, [personalList]);
 
   const addMovie = (movieToAdd: Movie) => {
-    setWatchlist((prev) =>
+    PersonalList((prev) =>
       prev.some((movie) => movie.id === movieToAdd.id) ? prev : [...prev, movieToAdd]
     );
   };
 
   const removeMovie = (movieId: number) => {
-    setWatchlist((prev) => prev.filter((movie) => movie.id !== movieId));
+    PersonalList((prev) => prev.filter((movie) => movie.id !== movieId));
   };
 
   const rateMovie = (movieId: number, rating: number) => {
-    setWatchlist((prev) =>
+    PersonalList((prev) =>
       prev.map((movie) => (movie.id === movieId ? { ...movie, userRating: rating } : movie))
     );
   };
 
-  return { watchlist, addMovie, removeMovie, rateMovie };
+  return { personalList: personalList, addMovie, removeMovie, rateMovie };
 }

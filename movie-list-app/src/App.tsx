@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import type { Movie, Review } from './types/movie'
 import { searchMovies, getMovieReviews, IMAGE_BASE_URL } from './services/tmdb'
-import { useWatchlist } from './hooks/useWatchlist'
+import { usePersonalList } from './hooks/usePersonalList'
 import './App.css'
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Movie[]>([]);
   const [selectedReviews, setSelectedReviews] = useState<Review[]>([]);
-  const { watchlist, addMovie, removeMovie, rateMovie } = useWatchlist();
+  const { personalList, addMovie, removeMovie, rateMovie } = usePersonalList();
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,10 +47,10 @@ export default function App() {
         ))}
       </div>
 
-      <h2 className='personal-list-title'>Your personal list ({watchlist.length})</h2>
-      {watchlist.map((movie) => (
+      <h2 className='personal-list-title'>Your personal list ({personalList.length})</h2>
+      {personalList.map((movie) => (
         <div className='movie-from-list' key={movie.id}>
-          <span>{movie.title} | Your rating: {movie.userRating ?? 'Not yet rated'} </span>
+          <span>{movie.title} | Your rating: {movie.userRating ? `${movie.userRating} / 5` : 'Not yet rated'} </span>
           {[1, 2, 3, 4, 5].map((star) => (
             <button className='rating-button' key={star} onClick={() => rateMovie(movie.id, star)}>
               {star}★

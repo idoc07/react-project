@@ -15,6 +15,6 @@ export interface Review {
   url: string;
 }
 
-export interface WatchlistMovie extends Movie {
+export interface PersonalListMovie extends Movie {
   userRating?: number;
 }
