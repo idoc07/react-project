@@ -33,15 +33,15 @@ export default function App() {
       </form>
 
       <h2>Search results</h2>
-      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+      <div className='search-results' style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
         {results.map((movie) => (
-          <div key={movie.id} style={{ width: '200px' }}>
+          <div className='movie-details' key={movie.id} style={{ width: '200px' }}>
             {movie.poster_path && (
               <img src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} width="100%" />
             )}
-            <h4>{movie.title}</h4>
-            <button onClick={() => addMovie(movie)}>Add to your list</button>
-            <button onClick={() => handleViewReviews(movie.id)}>reviews</button>
+            <h4 className='movie-title'>{movie.title}</h4>
+            <button className='add-to-list-button' onClick={() => addMovie(movie)}>Add to your list</button>
+            <button className='reviews-button' onClick={() => handleViewReviews(movie.id)}>reviews</button>
           </div>
         ))}
       </div>
