@@ -64,7 +64,9 @@ export default function App() {
         <div className='movie-reviews'>
           <h3 className='reviews-title'>Reviews</h3>
           {selectedReviews.map((rev) => (
-            <p className='review' key={rev.id}><strong className='author-name'>{rev.author}:</strong><span className='review-content'>{rev.content.slice(0, 200)}</span>... <strong className='link-to-review'>{rev.url}</strong></p>
+            <p className='review' key={rev.id}><strong className='author-name'>{rev.author}:</strong><span className='review-content'>{rev.content.slice(0, 200)}</span>... <strong className='link-to-review'>
+              <a href={rev.url} target='_blank'>Read more</a>
+            </strong></p>
           ))}
         </div>
       )}
