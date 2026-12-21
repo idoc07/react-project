@@ -56,7 +56,9 @@ export function SearchPage() {
       <h2 className='personal-list-title'>Your personal list ({personalList.length})</h2>
       {personalList.map((movie) => (
         <div className='movie-from-list' key={movie.id}>
-          <span>{movie.title} | Your rating: {movie.userRating ? `${movie.userRating} / 5` : 'Not yet rated'} </span>
+          <span>
+            {movie.title} | Your rating: {movie.userRating ? `${movie.userRating} / 5` : 'Not yet rated'}
+          </span>
           {[1, 2, 3, 4, 5].map((star) => (
             <button className='rating-button' key={star} onClick={() => rateMovie(movie.id, star)}>
               {star}★
@@ -70,9 +72,13 @@ export function SearchPage() {
         <div className='movie-reviews'>
           <h3 className='reviews-title'>Reviews</h3>
           {selectedReviews.map((rev) => (
-            <p className='review' key={rev.id}><strong className='author-name'>{rev.author}:</strong><span className='review-content'>{rev.content.slice(0, 200)}</span>... <strong className='link-to-review'>
-              <a href={rev.url} target='_blank'>Read more</a>
-            </strong></p>
+            <p className='review' key={rev.id}>
+              <strong className='author-name'>{rev.author}:</strong>
+              <span className='review-content'>{rev.content.slice(0, 200)}</span>...
+              <strong className='link-to-review'>
+                <a href={rev.url} target='_blank'>Read more</a>
+              </strong>
+            </p>
           ))}
         </div>
       )}
