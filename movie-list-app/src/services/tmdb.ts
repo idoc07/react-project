@@ -1,4 +1,4 @@
-import type { Movie, Review } from "../types/movie";
+import type { Movie, Review, MovieDetails } from "../types/movie";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -22,3 +22,13 @@ export const getMovieReviews = async (movieId: number): Promise<Review[]> => {
   console.log(data);
   return data.results || [];
 };
+
+export const getMovieDetails = async (movieId: string): Promise<MovieDetails> => {
+  const response = await fetch(
+    `${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&append_to_response=credits,videos,reviews&include_video_language=en,he`
+  );
+  if (!response.ok) {
+    throw new Error('Failed to load movie details');
+  }
+  return response.json();
+}

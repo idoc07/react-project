@@ -1,11 +1,13 @@
 import { Routes, Route } from 'react-router';
 import { SearchPage } from './pages/SearchPage';
+import { MovieDetailsPage } from './pages/MovieDetailsPage';
 import './App.css';
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<SearchPage />} />
+      <Route path="/details/:id" element={<MovieDetailsPage />} />
     </Routes>
   );
 }

@@ -1,13 +1,20 @@
-import { useState } from 'react'
-import type { Movie, Review } from '../types/movie'
-import { searchMovies, getMovieReviews, IMAGE_BASE_URL } from '../services/tmdb'
-import { usePersonalList } from '../hooks/usePersonalList'
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import type { Movie, Review } from '../types/movie';
+import { searchMovies, getMovieReviews, IMAGE_BASE_URL } from '../services/tmdb';
+import { usePersonalList } from '../hooks/usePersonalList';
 
 export function SearchPage() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Movie[]>([]);
   const [selectedReviews, setSelectedReviews] = useState<Review[]>([]);
   const { personalList, addMovie, removeMovie, rateMovie } = usePersonalList();
+
+  const navigate = useNavigate();
+
+  const watchMovieDetails = async (movieId: number) => {
+    navigate(`/details/${movieId}`);
+  }
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +47,7 @@ export function SearchPage() {
               <img src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} width="100%" />
             )}
             <h4 className='movie-title'>{movie.title}</h4>
-            <button className='movie-details-button'>
+            <button className='movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
               Movie details
             </button>
             <button className='add-to-list-button' onClick={() => addMovie(movie)}>

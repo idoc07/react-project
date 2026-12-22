@@ -18,3 +18,29 @@ export interface Review {
 export interface PersonalListMovie extends Movie {
   userRating?: number;
 }
+
+export interface MovieDetails extends Movie {
+  runtime: number;
+  tagline: string;
+  genres: { id: number; name: string }[];
+  credits: {
+    cast: {
+      id: number;
+      name: string;
+      character: string;
+      profile_path: string | null;
+    }[];
+  };
+  videos: {
+    results: {
+      id: string;
+      key: string;
+      name: string;
+      site: string;
+      type: string;
+    }[];
+  };
+  reviews: {
+    results: Review[];
+  };
+}
