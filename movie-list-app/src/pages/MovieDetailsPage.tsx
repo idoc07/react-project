@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
+import './MovieDetailsPage.css';
 
 export function MovieDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -29,10 +30,39 @@ export function MovieDetailsPage() {
 
   console.log(movie);
 
+  function getGenres() {
+    if (movie) {
+      return movie.genres.map((genre) => genre.name).join(', ');
+    }
+
+    return;
+  }
+
+  function getRuntime() {
+    if (movie) {
+      const minutes = movie.runtime;
+      return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+    }
+
+    return;
+  }
+
   return (
     <>
-      <h1>Title: {movie.title}</h1>
-      <p>Description: {movie.overview}</p>
+      <title>{movie.title}</title>
+
+      <div className='extended-movie-details'>
+        <img className='movie-poster' src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} />
+        <div>
+          <h1 className='movie-title'>{movie.title}</h1>
+          <div className='facts'>
+            <span className='genres'>{getGenres() || 'No genres listed'}</span>
+            {' • '}
+            <span className='runtime'>{getRuntime()}</span>
+          </div>
+          <p className='movie-overview'>{movie.overview}</p>
+        </div>
+      </div>
     </>
   );
 }
