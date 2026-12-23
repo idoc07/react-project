@@ -64,9 +64,9 @@ export function SearchPage() {
       {personalList.map((movie) => (
         <div className='movie-from-list' key={movie.id}>
           <span>
-            {movie.title} | Your rating: {movie.userRating ? `${movie.userRating} / 5` : 'Not yet rated'}
+            {movie.title} | Your rating: {movie.userRating ? `${movie.userRating} / 10` : 'Not yet rated'}
           </span>
-          {[1, 2, 3, 4, 5].map((star) => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => (
             <button className='rating-button' key={star} onClick={() => rateMovie(movie.id, star)}>
               {star}★
             </button>

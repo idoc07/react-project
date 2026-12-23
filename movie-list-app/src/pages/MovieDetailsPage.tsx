@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
+import dayjs from 'dayjs';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
@@ -47,6 +48,30 @@ export function MovieDetailsPage() {
     return;
   }
 
+  function getReleaseDate() {
+    if (movie) {
+      return dayjs(movie.release_date).format('DD/MM/YYYY');
+    }
+
+    return;
+  }
+
+  function getVoteAverage() {
+    if (movie) {
+      return movie.vote_average.toFixed(1);
+    }
+
+    return;
+  }
+
+  function getVoteCount() {
+    if (movie) {
+      return movie.vote_count;
+    }
+    
+    return;
+  }
+
   return (
     <>
       <title>{movie.title}</title>
@@ -56,9 +81,28 @@ export function MovieDetailsPage() {
         <div>
           <h1 className='movie-title'>{movie.title}</h1>
           <div className='facts'>
-            <span className='genres'>{getGenres() || 'No genres listed'}</span>
-            {' • '}
+            {getReleaseDate() && (
+              <>
+                <span className='release-date'>{getReleaseDate()}</span>
+                {' • '}
+              </>
+            )}
+            {getGenres() && (
+              <>
+                <span className='genres'>{getGenres()}</span>
+                {' • '}
+              </>
+            )}
             <span className='runtime'>{getRuntime()}</span>
+          </div>
+          <div className='rating'>
+            {getVoteAverage() && (
+              <>
+                <span className='vote_average'>{getVoteAverage()}</span>
+                <img className='star' src={'../../public/images/ic_star_rate_14.png'} />
+                <span className='vote_count'>({getVoteCount()})</span>
+              </>
+            )}
           </div>
           <p className='movie-overview'>{movie.overview}</p>
         </div>
