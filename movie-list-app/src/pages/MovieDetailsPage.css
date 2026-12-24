@@ -1,7 +1,10 @@
+.movie-details-page {
+  margin: 15px;
+}
+
 .extended-movie-details {
   display: flex;
   flex-direction: row;
-  margin: 15px;
 }
 
 .movie-poster {

@@ -31,82 +31,57 @@ export function MovieDetailsPage() {
 
   console.log(movie);
 
-  function getGenres() {
-    if (movie) {
-      return movie.genres.map((genre) => genre.name).join(', ');
-    }
+  const releaseDate = movie.release_date
+    ? dayjs(movie.release_date).format('DD/MM/YYYY')
+    : null;
+  const genres = movie.genres.map((genre) => genre.name).join(', ');
+  const runtime = movie.runtime
+    ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
+    : null;
+  
+  const facts = [releaseDate, genres, runtime].filter(Boolean);
 
-    return;
-  }
-
-  function getRuntime() {
-    if (movie) {
-      const minutes = movie.runtime;
-      return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
-    }
-
-    return;
-  }
-
-  function getReleaseDate() {
-    if (movie) {
-      return dayjs(movie.release_date).format('DD/MM/YYYY');
-    }
-
-    return;
-  }
-
-  function getVoteAverage() {
-    if (movie) {
-      return movie.vote_average.toFixed(1);
-    }
-
-    return;
-  }
-
-  function getVoteCount() {
-    if (movie) {
-      return movie.vote_count;
-    }
-    
-    return;
-  }
+  const reviews = movie.reviews.results;
 
   return (
-    <>
+    <div className='movie-details-page'>
       <title>{movie.title}</title>
+
+      <Link to='/' className='back-link'>← Back to search</Link>
 
       <div className='extended-movie-details'>
         <img className='movie-poster' src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} />
         <div>
           <h1 className='movie-title'>{movie.title}</h1>
-          <div className='facts'>
-            {getReleaseDate() && (
-              <>
-                <span className='release-date'>{getReleaseDate()}</span>
-                {' • '}
-              </>
-            )}
-            {getGenres() && (
-              <>
-                <span className='genres'>{getGenres()}</span>
-                {' • '}
-              </>
-            )}
-            <span className='runtime'>{getRuntime()}</span>
-          </div>
-          <div className='rating'>
-            {getVoteAverage() && (
-              <>
-                <span className='vote_average'>{getVoteAverage()}</span>
-                <img className='star' src={'../../public/images/ic_star_rate_14.png'} />
-                <span className='vote_count'>({getVoteCount()})</span>
-              </>
-            )}
-          </div>
+
+          {facts.length > 0 && (
+            <div className='facts'>{facts.join(' • ')}</div>
+          )}
+
+          {movie.vote_count > 0 && (
+            <div className='rating'>
+              <span className='vote_average'>{movie.vote_average.toFixed(1)}</span>
+              <img className='star' src='../../public/images/ic_star_rate_14.png' alt='star' />
+              <span className='vote_count'>({movie.vote_count})</span>
+            </div>
+          )}
+
           <p className='movie-overview'>{movie.overview}</p>
         </div>
       </div>
-    </>
+      <div className='movie-reviews'>
+        <h3 className='reviews-title'>Reviews ({reviews.length})</h3>
+        {reviews.length === 0 ? (
+          <p>No reviews available for this movie.</p>
+        ) : (
+          reviews.map((rev) => (
+            <p className='review' key={rev.id}>
+              <strong className='author-name'>{rev.author}:</strong>{' '}
+              <span className='review-content'>{rev.content}</span>
+            </p>
+          ))
+        )}
+      </div>
+    </div>
   );
 }
