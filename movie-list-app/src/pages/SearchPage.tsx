@@ -67,11 +67,11 @@ export function SearchPage() {
             <button className='movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
               Movie details
             </button>
-            <button className='add-to-list-button' onClick={() => addMovie(movie)}>
-              Add to your list
-            </button>
             <button className='reviews-button' onClick={() => handleViewReviews(movie.id)}>
               Reviews
+            </button>
+            <button className='add-to-list-button' onClick={() => addMovie(movie)}>
+              Add to your list
             </button>
           </div>
         ))}
@@ -93,6 +93,12 @@ export function SearchPage() {
             />
             <button className='remove-button' onClick={() => removeMovie(movie.id)}>
               Remove
+            </button>
+            <button className='added-movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
+              Movie details
+            </button>
+            <button className='added-movie-reviews-button' onClick={() => handleViewReviews(movie.id)}>
+              Reviews
             </button>
           </div>
         ))}
