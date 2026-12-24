@@ -1,0 +1,22 @@
+.review {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 12px 0;
+}
+
+.review-content p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.read-more-button {
+  background: none;
+  border: none;
+  color: #0066cc;
+  cursor: pointer;
+  padding: 0;
+  font-weight: bold;
+}
+
+.read-more-button:hover {
+  text-decoration: underline;
+}

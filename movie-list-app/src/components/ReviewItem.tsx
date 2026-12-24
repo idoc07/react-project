@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Markdown from 'react-markdown';
 import type { Review } from '../types/movie';
+import './ReviewItem.css';
 
 interface Props {
   review: Review;
