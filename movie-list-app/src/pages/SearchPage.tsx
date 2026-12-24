@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import type { Movie, Review } from '../types/movie';
-import { searchMovies, getMovieReviews, IMAGE_BASE_URL } from '../services/tmdb';
+import type { Movie } from '../types/movie';
+import { searchMovies, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
 import { StarRating } from '../components/StarRating';
 import './SearchPage.css';
@@ -12,7 +12,6 @@ export function SearchPage() {
 
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<Movie[]>([]);
-  const [selectedReviews, setSelectedReviews] = useState<Review[]>([]);
   const { personalList, addMovie, removeMovie, rateMovie } = usePersonalList();
 
   const navigate = useNavigate();
@@ -41,9 +40,8 @@ export function SearchPage() {
     navigate(`/details/${movieId}`);
   }
 
-  const handleViewReviews = async (movieId: number) => {
-    const reviews = await getMovieReviews(movieId);
-    setSelectedReviews(reviews);
+  const handleViewReviews = (movieId: number) => {
+    navigate(`/details/${movieId}#reviews`);
   };
 
   return (
@@ -99,19 +97,6 @@ export function SearchPage() {
           </div>
         ))}
       </div>
-
-      {selectedReviews.length > 0 && (
-        <div className='movie-reviews'>
-          <h3 className='reviews-title'>Reviews</h3>
-          {selectedReviews.map((rev) => (
-            <p className='review' key={rev.id}>
-              <strong className='author-name'>{rev.author}:</strong>{' '}
-              <span className='review-content'>{rev.content.slice(0, 200)}</span>...{' '}
-              <a href={rev.url} target='_blank' rel='noreferrer'>Read more</a>
-            </p>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router';
+import { useEffect, useState, useRef } from 'react';
+import { useParams, useLocation, Link } from 'react-router';
 import dayjs from 'dayjs';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
@@ -9,6 +9,9 @@ import './MovieDetailsPage.css';
 
 export function MovieDetailsPage() {
   const { id } = useParams<{ id: string }>();
+  const { hash } = useLocation();
+  const reviewsSectionRef = useRef<HTMLDivElement>(null);
+
   const [movie, setMovie] = useState<MovieDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const { personalList, addMovie, removeMovie, rateMovie } = usePersonalList();
@@ -21,6 +24,12 @@ export function MovieDetailsPage() {
       .catch((error) => console.error(error))
       .finally(() => setLoading(false));
   }, [id]);
+
+  useEffect(() => {
+    if (!loading && movie && hash === '#reviews' && reviewsSectionRef.current) {
+      reviewsSectionRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [loading, movie, hash]);
 
 
   if (loading) {
@@ -87,7 +96,8 @@ export function MovieDetailsPage() {
           </div>
         </div>
       </div>
-      <div className='movie-reviews'>
+
+      <div className='movie-reviews' ref={reviewsSectionRef}>
         <h3 className='reviews-title'>Reviews ({reviews.length})</h3>
         {reviews.length === 0 ? (
           <p>No reviews available for this movie.</p>
