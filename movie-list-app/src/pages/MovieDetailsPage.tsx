@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
+import { ReviewItem } from '../components/ReviewItem';
 import './MovieDetailsPage.css';
 
 export function MovieDetailsPage() {
@@ -74,12 +75,7 @@ export function MovieDetailsPage() {
         {reviews.length === 0 ? (
           <p>No reviews available for this movie.</p>
         ) : (
-          reviews.map((rev) => (
-            <p className='review' key={rev.id}>
-              <strong className='author-name'>{rev.author}:</strong>{' '}
-              <span className='review-content'>{rev.content}</span>
-            </p>
-          ))
+          reviews.map((rev) => <ReviewItem key={rev.id} review={rev} />)
         )}
       </div>
     </div>
