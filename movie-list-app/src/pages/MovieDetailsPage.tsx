@@ -43,6 +43,7 @@ export function MovieDetailsPage() {
   const facts = [releaseDate, genres, runtime].filter(Boolean);
 
   const reviews = movie.reviews.results;
+  const savedMovie = personalList.find((m) => m.id === movie.id);
 
   return (
     <div className='movie-details-page'>
@@ -61,13 +62,29 @@ export function MovieDetailsPage() {
 
           {movie.vote_count > 0 && (
             <div className='rating'>
-              <span className='vote_average'>{movie.vote_average.toFixed(1)}</span>
+              <span className='vote_average'>{movie.vote_average.toFixed(1)} / 10</span>
               <img className='star' src='../../public/images/ic_star_rate_14.png' alt='star' />
               <span className='vote_count'>({movie.vote_count})</span>
             </div>
           )}
 
           <p className='movie-overview'>{movie.overview}</p>
+
+          <div className='personal-actions'>
+            {!savedMovie ? (
+              <button onClick={() => addMovie(movie)}>+ Add to your list</button>
+            ) : (
+              <div>
+                <span>Your rating: {savedMovie.userRating ? `${savedMovie.userRating} / 10` : 'Not yet rated'} </span>
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => (
+                  <button key={star} onClick={() => rateMovie(movie.id, star)}>
+                    {star}★
+                  </button>
+                ))}
+                <button onClick={() => removeMovie(movie.id)}>Remove</button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
       <div className='movie-reviews'>
