@@ -34,3 +34,23 @@
   flex-direction: column;
   min-width: 200px;
 }
+
+.add-to-list-button {
+  cursor: pointer;
+}
+
+.remove-from-list-button {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #137333;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.remove-from-list-button:hover {
+  background-color: #fce8e6;
+  color: #c5221f;
+  border-color: #c5221f;
+}

@@ -58,23 +58,31 @@ export function SearchPage() {
 
       <h2 className='search-results-title'>Search results</h2>
       <div className='search-results'>
-        {results.map((movie) => (
-          <div className='movie-card' key={movie.id}>
-            {movie.poster_path && (
-              <img src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} />
-            )}
-            <h4 className='movie-title'>{movie.title}</h4>
-            <button className='movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
-              Movie details
-            </button>
-            <button className='reviews-button' onClick={() => handleViewReviews(movie.id)}>
-              Reviews
-            </button>
-            <button className='add-to-list-button' onClick={() => addMovie(movie)}>
-              Add to your list
-            </button>
-          </div>
-        ))}
+        {results.map((movie) => {
+          const isInList = personalList.some((item) => item.id === movie.id);
+
+          return (
+            <div className='movie-card' key={movie.id}>
+              {movie.poster_path && (
+                <img src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} />
+              )}
+              <h4 className='movie-title'>{movie.title}</h4>
+              <button className='movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
+                Movie details
+              </button>
+              <button className='reviews-button' onClick={() => handleViewReviews(movie.id)}>
+                Reviews
+              </button>
+              <button
+                className={isInList ? 'remove-from-list-button' : 'add-to-list-button'}
+                onClick={() => (isInList ? removeMovie(movie.id) : addMovie(movie))}
+                title={isInList ? 'Click to remove from your list' : 'Add to your list'}
+              >
+                {isInList ? '✓ In your list' : '+ Add to your list'}
+              </button>
+            </div>
+          )
+        })}
       </div>
 
       <h2 className='personal-list-title'>Your personal list ({personalList.length})</h2>
