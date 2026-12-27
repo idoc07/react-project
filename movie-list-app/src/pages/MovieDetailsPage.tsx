@@ -50,7 +50,11 @@ export function MovieDetailsPage() {
     ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
     : null;
   
-  const facts = [releaseDate, genres, runtime].filter(Boolean);
+  const facts = [
+    { className: 'release-date', value: releaseDate },
+    { className: 'genres', value: genres },
+    { className: 'runtime', value: runtime },
+  ].filter((item) => Boolean(item.value));
 
   const reviews = movie.reviews.results;
   const savedMovie = personalList.find((m) => m.id === movie.id);
@@ -67,7 +71,14 @@ export function MovieDetailsPage() {
           <h1 className='movie-title'>{movie.title}</h1>
 
           {facts.length > 0 && (
-            <div className='facts'>{facts.join(' • ')}</div>
+            <div className='facts'>
+              {facts.map((fact, index) => (
+                <span key={fact.className}>
+                  {index > 0 && <span className='separator'> • </span>}
+                  <span className={fact.className}>{fact.value}</span>
+                </span>
+              ))}
+            </div>
           )}
 
           {movie.vote_count > 0 && (
