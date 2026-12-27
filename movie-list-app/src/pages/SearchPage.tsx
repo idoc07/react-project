@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router';
 import type { Movie } from '../types/movie';
 import { searchMovies, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
-import { StarRating } from '../components/StarRating';
 import './SearchPage.css';
 
 export function SearchPage() {
@@ -12,7 +11,7 @@ export function SearchPage() {
 
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<Movie[]>([]);
-  const { personalList, addMovie, removeMovie, rateMovie } = usePersonalList();
+  const { personalList, addMovie, removeMovie } = usePersonalList();
 
   const navigate = useNavigate();
 
@@ -48,15 +47,23 @@ export function SearchPage() {
     <div className='search-page'>
       <title>Search movie</title>
 
-      <form className='search-movie' onSubmit={handleSearch}>
-        <input
-          className='search-movie-input'
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for a movie..."
-        />
-        <button className='search-movie-button' type='submit'>Search</button>
-      </form>
+      <div className='navbar'>
+        <form className='search-movie' onSubmit={handleSearch}>
+          <input
+            className='search-movie-input'
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search for a movie..."
+          />
+          <button className='search-movie-button' type='submit'>Search</button>
+        </form>
+        <button
+          className='personal-list-button'
+          onClick={() => navigate('/personal-list')}
+        >
+          Your personal list
+        </button>
+      </div>
 
       <h2 className='search-results-title'>Search results</h2>
       <div className='search-results'>
@@ -85,33 +92,6 @@ export function SearchPage() {
             </div>
           )
         })}
-      </div>
-
-      <h2 className='personal-list-title'>Your personal list ({personalList.length})</h2>
-      <div className='personal-list'>
-        {personalList.map((movie) => (
-          <div className='movie-from-list' key={movie.id}>
-            <div className='list-movie-info'>
-              <strong>{movie.title}</strong>{' '}
-              <span>
-                Your rating: {movie.userRating ? `${movie.userRating} / 10` : 'Not yet rated'}
-              </span>
-            </div>
-            <StarRating
-              rating={movie.userRating}
-              onRate={(star) => rateMovie(movie.id, star)}
-            />
-            <button className='remove-button' onClick={() => removeMovie(movie.id)}>
-              Remove
-            </button>
-            <button className='added-movie-details-button' onClick={() => watchMovieDetails(movie.id)}>
-              Movie details
-            </button>
-            <button className='added-movie-reviews-button' onClick={() => handleViewReviews(movie.id)}>
-              Reviews
-            </button>
-          </div>
-        ))}
       </div>
     </div>
   );

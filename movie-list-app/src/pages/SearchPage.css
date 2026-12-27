@@ -1,11 +1,24 @@
 .search-page {
-  padding: 20px;
+  padding: 0 20px 20px;
 }
 
 .search-results {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 20px;
 }
 
 .movie-card {
@@ -18,21 +31,6 @@
 .movie-card img {
   width: 100px;
   border-radius: 6px;
-}
-
-.movie-from-list {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
-  flex-wrap: wrap;
-}
-
-.list-movie-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 200px;
 }
 
 .add-to-list-button {
