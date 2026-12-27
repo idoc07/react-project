@@ -1,0 +1,51 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  background-color: #242424;
+  flex-wrap: wrap;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.search-movie {
+  display: flex;
+  gap: 8px;
+}
+
+.search-movie-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  font-size: 1rem;
+  min-width: 220px;
+}
+
+.nav-button.active {
+  border-color: #646cff;
+}
+
+@media (prefers-color-scheme: light) {
+  .navbar {
+    background-color: #ffffff;
+  }
+}
