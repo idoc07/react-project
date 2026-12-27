@@ -34,7 +34,7 @@ export function Navbar() {
         >
           🎬 MovieList
         </button>
-        
+
         <form className='search-movie' onSubmit={handleSearch}>
           <input
             className='search-movie-input'

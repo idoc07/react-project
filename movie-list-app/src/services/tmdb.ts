@@ -32,3 +32,11 @@ export const getMovieDetails = async (movieId: string): Promise<MovieDetails> =>
   }
   return response.json();
 }
+
+export const getPopularMovies = async (): Promise<Movie[]> => {
+  const response = await fetch(
+    `${BASE_URL}/movie/popular?api_key=${API_KEY}`
+  );
+  const data = await response.json();
+  return data.results || [];
+};
