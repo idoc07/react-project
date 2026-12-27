@@ -46,6 +46,8 @@ export function SearchPage() {
 
   return (
     <div className='search-page'>
+      <title>Search movie</title>
+
       <form className='search-movie' onSubmit={handleSearch}>
         <input
           className='search-movie-input'
