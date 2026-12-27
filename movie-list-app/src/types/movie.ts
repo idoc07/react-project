@@ -14,6 +14,9 @@ export interface Review {
   content: string;
   created_at: string;
   url: string;
+  author_details?: {
+    rating: number | null;
+  };
 }
 
 export interface PersonalListMovie extends Movie {

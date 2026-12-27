@@ -83,9 +83,9 @@ export function MovieDetailsPage() {
 
           {movie.vote_count > 0 && (
             <div className='rating'>
-              <span className='vote_average'>{movie.vote_average.toFixed(1)} / 10</span>
+              <span className='vote-average'>{movie.vote_average.toFixed(1)} / 10</span>
               <span className='star'>★</span>
-              <span className='vote_count'>({movie.vote_count})</span>
+              <span className='vote-count'>({movie.vote_count})</span>
             </div>
           )}
 

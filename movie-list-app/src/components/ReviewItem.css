@@ -1,22 +1,82 @@
 .review {
-  border-bottom: 1px solid #e0e0e0;
-  padding: 12px 0;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.author-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.review-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.review-date {
+  margin-right: 5px;
+}
+
+.review-rating {
+  display: inline-flex;
+  align-items: center;
+  background-color: #fef9c3;
+  color: #854d0e;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.review-rating .star {
+  color: #eab308;
+  margin-left: 3px;
+  font-size: 13px;
+}
+
+.review-content {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .review-content p {
-  margin: 6px 0;
-  line-height: 1.5;
+  margin: 0 0 10px 0;
+}
+
+.review-content p:last-child {
+  margin-bottom: 0;
+}
+
+.review-content a {
+  color: #2563eb;
+  text-decoration: underline;
 }
 
 .read-more-button {
+  display: inline-block;
+  margin-top: 10px;
   background: none;
   border: none;
-  color: #0066cc;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   padding: 0;
-  font-weight: bold;
 }
 
 .read-more-button:hover {
+  color: #1d4ed8;
   text-decoration: underline;
 }
