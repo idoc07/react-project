@@ -5,6 +5,7 @@ import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
 import { usePersonalList } from '../hooks/usePersonalList';
 import { ReviewItem } from '../components/ReviewItem';
+import { StarRating } from '../components/StarRating';
 import './MovieDetailsPage.css';
 
 export function MovieDetailsPage() {
@@ -72,7 +73,7 @@ export function MovieDetailsPage() {
           {movie.vote_count > 0 && (
             <div className='rating'>
               <span className='vote_average'>{movie.vote_average.toFixed(1)} / 10</span>
-              <img className='star' src='../../public/images/ic_star_rate_14.png' alt='star' />
+              <span className='star'>★</span>
               <span className='vote_count'>({movie.vote_count})</span>
             </div>
           )}
@@ -84,12 +85,13 @@ export function MovieDetailsPage() {
               <button onClick={() => addMovie(movie)}>+ Add to your list</button>
             ) : (
               <div>
-                <span>Your rating: {savedMovie.userRating ? `${savedMovie.userRating} / 10` : 'Not yet rated'} </span>
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => (
-                  <button key={star} onClick={() => rateMovie(movie.id, star)}>
-                    {star}★
-                  </button>
-                ))}
+                <span className='user-rating'>
+                  Your rating: {savedMovie.userRating ? `${savedMovie.userRating} / 10` : 'Not yet rated'} 
+                </span>
+                <StarRating
+                  rating={savedMovie.userRating}
+                  onRate={(star) => rateMovie(movie.id, star)}
+                />
                 <button onClick={() => removeMovie(movie.id)}>Remove</button>
               </div>
             )}

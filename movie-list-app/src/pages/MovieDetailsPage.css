@@ -19,7 +19,18 @@
 }
 
 .star {
-  height: 15px;
   margin-left: 5px;
   margin-right: 5px;
+  color: #f5c518;
+}
+
+.personal-actions > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-rating {
+  display: inline-block;
+  min-width: 215px;
 }
