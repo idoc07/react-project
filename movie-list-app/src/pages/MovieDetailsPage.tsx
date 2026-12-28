@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
-import { useParams, useLocation, Link } from 'react-router';
+import { useParams, useLocation } from 'react-router';
 import dayjs from 'dayjs';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
-import { usePersonalList } from '../hooks/usePersonalList';
+import { usePersonalList } from '../context/PersonalListContext';
 import { ReviewItem } from '../components/ReviewItem';
 import { StarRating } from '../components/StarRating';
 import './MovieDetailsPage.css';
@@ -62,8 +62,6 @@ export function MovieDetailsPage() {
   return (
     <div className='movie-details-page'>
       <title>{movie.title}</title>
-
-      <Link to='/' className='back-link'>← Back to search</Link>
 
       <div className='extended-movie-details'>
         <img className='movie-poster' src={`${IMAGE_BASE_URL}${movie.poster_path}`} alt={movie.title} />

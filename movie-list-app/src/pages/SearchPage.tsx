@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import type { Movie } from '../types/movie';
 import { searchMovies, getPopularMovies, IMAGE_BASE_URL } from '../services/tmdb';
-import { usePersonalList } from '../hooks/usePersonalList';
+import { usePersonalList } from '../context/PersonalListContext';
 import './SearchPage.css';
 
 export function SearchPage() {

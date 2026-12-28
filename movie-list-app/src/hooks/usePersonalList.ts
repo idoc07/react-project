@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Movie, PersonalListMovie } from '../types/movie';
 
-const STORAGE_KEY = 'my_movie_personal_list';
+const STORAGE_KEY = 'my_personal_movie_list';
 
 export function usePersonalList() {
   const [personalList, setPersonalList] = useState<PersonalListMovie[]>(() => {

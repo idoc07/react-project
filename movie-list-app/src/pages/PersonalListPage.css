@@ -1,18 +1,79 @@
 .personal-list-page {
   padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.movie-from-list {
+.empty-list {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed rgba(128, 128, 128, 0.4);
+  border-radius: 10px;
+}
+
+.personal-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.personal-movie-item {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
+  padding: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
   flex-wrap: wrap;
 }
 
-.list-movie-info {
+.list-poster {
+  width: 70px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.list-movie-details {
+  flex: 1;
+  min-width: 220px;
+}
+
+.list-movie-title {
+  margin: 0 0 8px 0;
+  cursor: pointer;
+}
+
+.list-movie-title:hover {
+  color: #646cff;
+}
+
+.list-rating-row {
   display: flex;
-  flex-direction: column;
-  min-width: 200px;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.list-user-rating {
+  display: inline-block;
+  min-width: 195px;
+}
+
+.list-movie-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.list-remove-btn {
+  border-color: rgba(217, 83, 79, 0.5);
+  color: #e06c68;
+}
+
+.list-remove-btn:hover {
+  background-color: #d9534f;
+  border-color: #d9534f;
+  color: #ffffff;
 }

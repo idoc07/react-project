@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router';
+import { usePersonalList } from '../context/PersonalListContext';
 import './Navbar.css';
 
 export function Navbar() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const { personalList } = usePersonalList();
 
   const urlQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(urlQuery);
@@ -54,7 +56,7 @@ export function Navbar() {
           className={`nav-button ${location.pathname === '/personal-list' ? 'active' : ''}`}
           onClick={() => navigate('/personal-list')}
         >
-          Your personal list
+          Your personal list ({personalList.length})
         </button>
       </nav>
     </header>
