@@ -60,3 +60,31 @@
   color: #c5221f;
   border-color: #c5221f;
 }
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.results-header .search-results-title {
+  margin: 0;
+}
+
+.genre-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.genre-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+}
