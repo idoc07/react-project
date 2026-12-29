@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import type { SnackItem, SnackSize, SnackCategory, CartItem } from '../types/snack';
+import { Link } from 'react-router';
+import type { SnackItem, SnackSize, SnackCategory } from '../types/snack';
+import { useSnacksCart } from '../context/SnacksCartContext';
+import { usePersonalList } from '../context/PersonalListContext';
 import './SnacksPage.css';
 
 const MENU_ITEMS: SnackItem[] = [
@@ -113,62 +116,27 @@ function SnackCard({
 
 export function SnacksPage() {
   const [activeCategory, setActiveCategory] = useState<'all' | SnackCategory>('all');
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [selectedMovieId, setSelectedMovieId] = useState<string>('');
+  const [confirmedMovieTitle, setConfirmedMovieTitle] = useState<string | null>(null);
+
+  const { cart, totalItemsCount, totalPrice, addToCart, updateQuantity, clearCart } =
+    useSnacksCart();
+  const { personalList } = usePersonalList();
 
   const filteredItems =
     activeCategory === 'all'
       ? MENU_ITEMS
       : MENU_ITEMS.filter((item) => item.category === activeCategory);
 
-  const handleAddToCart = (item: SnackItem, size: SnackSize) => {
-    setOrderPlaced(false);
-    const cartId = `${item.id}-${size}`;
-
-    setCart((prev) => {
-      const existing = prev.find((c) => c.cartId === cartId);
-      if (existing) {
-        return prev.map((c) =>
-          c.cartId === cartId ? { ...c, quantity: c.quantity + 1 } : c
-        );
-      }
-      return [
-        ...prev,
-        {
-          cartId,
-          snackId: item.id,
-          name: item.name,
-          size,
-          unitPrice: item.prices[size],
-          quantity: 1,
-          emoji: item.emoji,
-        },
-      ];
-    });
+  const handleAdd = (item: SnackItem, size: SnackSize) => {
+    setConfirmedMovieTitle(null);
+    addToCart(item, size);
   };
-
-  const handleUpdateQuantity = (cartId: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.cartId === cartId
-            ? { ...item, quantity: item.quantity + delta }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.unitPrice * item.quantity,
-    0
-  );
-
-  const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const handleCheckout = () => {
-    setCart([]);
-    setOrderPlaced(true);
+    const chosenMovie = personalList.find((movie) => String(movie.id) === selectedMovieId);
+    setConfirmedMovieTitle(chosenMovie ? chosenMovie.title : 'your movie');
+    clearCart();
   };
 
   return (
@@ -202,11 +170,7 @@ export function SnacksPage() {
 
           <div className='snacks-grid'>
             {filteredItems.map((item) => (
-              <SnackCard
-                key={item.id}
-                item={item}
-                onAdd={handleAddToCart}
-              />
+              <SnackCard key={item.id} item={item} onAdd={handleAdd} />
             ))}
           </div>
         </div>
@@ -215,9 +179,9 @@ export function SnacksPage() {
         <aside className='cart-section'>
           <h3>Your Order ({totalItemsCount})</h3>
 
-          {orderPlaced && (
+          {confirmedMovieTitle && (
             <div className='order-success'>
-              🎉 Order confirmed! Enjoy your movie!
+              🎉 Order confirmed! Enjoy <strong>{confirmedMovieTitle}</strong>!
             </div>
           )}
 
@@ -240,20 +204,44 @@ export function SnacksPage() {
                     <div className='quantity-controls'>
                       <button
                         type='button'
-                        onClick={() => handleUpdateQuantity(item.cartId, -1)}
+                        onClick={() => updateQuantity(item.cartId, -1)}
                       >
                         -
                       </button>
                       <span>{item.quantity}</span>
                       <button
                         type='button'
-                        onClick={() => handleUpdateQuantity(item.cartId, 1)}
+                        onClick={() => updateQuantity(item.cartId, 1)}
                       >
                         +
                       </button>
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* בחירת סרט מהרשימה האישית */}
+              <div className='movie-selector-box'>
+                <label htmlFor='movie-for-snacks'>Which movie are you watching?</label>
+                {personalList.length === 0 ? (
+                  <p className='no-movies-hint'>
+                    No movies in your list yet. <Link to='/'>Browse movies</Link>
+                  </p>
+                ) : (
+                  <select
+                    id='movie-for-snacks'
+                    className='movie-select'
+                    value={selectedMovieId}
+                    onChange={(e) => setSelectedMovieId(e.target.value)}
+                  >
+                    <option value=''>-- General / No specific movie --</option>
+                    {personalList.map((movie) => (
+                      <option key={movie.id} value={movie.id}>
+                        {movie.title}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
 
               <div className='cart-total'>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router';
 import { usePersonalList } from '../context/PersonalListContext';
+import { useSnacksCart } from '../context/SnacksCartContext';
 import './Navbar.css';
 
 export function Navbar() {
@@ -8,6 +9,7 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { personalList } = usePersonalList();
+  const { totalItemsCount } = useSnacksCart();
 
   const urlQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(urlQuery);
@@ -56,7 +58,7 @@ export function Navbar() {
           className={`nav-button ${location.pathname === '/snacks' ? 'active' : ''}`}
           onClick={() => navigate('/snacks')}
         >
-          🍿 Popcorn & Drinks
+          🍿 Popcorn & Drinks {totalItemsCount > 0 && `(${totalItemsCount})`}
         </button>
 
         <button

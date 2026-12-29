@@ -177,3 +177,26 @@
 .checkout-btn:hover {
   background-color: #535bf2;
 }
+
+.movie-selector-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.movie-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.no-movies-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
