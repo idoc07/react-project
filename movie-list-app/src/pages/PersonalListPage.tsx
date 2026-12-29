@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import { usePersonalList } from '../context/PersonalListContext';
+import { usePersonalList } from '../hooks/usePersonalList';
 import { IMAGE_BASE_URL } from '../services/tmdb';
 import { StarRating } from '../components/StarRating';
 import './PersonalListPage.css';

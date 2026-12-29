@@ -3,7 +3,7 @@ import { useParams, useLocation } from 'react-router';
 import dayjs from 'dayjs';
 import type { MovieDetails } from '../types/movie';
 import { getMovieDetails, IMAGE_BASE_URL } from '../services/tmdb';
-import { usePersonalList } from '../context/PersonalListContext';
+import { usePersonalList } from '../hooks/usePersonalList';
 import { ReviewItem } from '../components/ReviewItem';
 import { StarRating } from '../components/StarRating';
 import './MovieDetailsPage.css';

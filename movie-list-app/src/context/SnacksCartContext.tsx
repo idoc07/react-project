@@ -1,18 +1,8 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import type { SnackItem, SnackSize, CartItem } from '../types/snack';
+import { SnacksCartContext } from '../hooks/useSnacksCart';
 
 const STORAGE_KEY = 'cinema_snacks_cart';
-
-interface SnacksCartContextType {
-  cart: CartItem[];
-  totalItemsCount: number;
-  totalPrice: number;
-  addToCart: (item: SnackItem, size: SnackSize) => void;
-  updateQuantity: (cartId: string, delta: number) => void;
-  clearCart: () => void;
-}
-
-const SnacksCartContext = createContext<SnacksCartContextType | null>(null);
 
 export function SnacksCartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -82,12 +72,4 @@ export function SnacksCartProvider({ children }: { children: ReactNode }) {
       {children}
     </SnacksCartContext.Provider>
   );
-}
-
-export function useSnacksCart() {
-  const context = useContext(SnacksCartContext);
-  if (!context) {
-    throw new Error('useSnacksCart must be used within a SnacksCartProvider');
-  }
-  return context;
 }

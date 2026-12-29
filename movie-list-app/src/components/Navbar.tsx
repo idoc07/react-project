@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, useLocation } from 'react-router';
-import { usePersonalList } from '../context/PersonalListContext';
-import { useSnacksCart } from '../context/SnacksCartContext';
+import { usePersonalList } from '../hooks/usePersonalList';
+import { useSnacksCart } from '../hooks/useSnacksCart';
 import './Navbar.css';
 
 export function Navbar() {

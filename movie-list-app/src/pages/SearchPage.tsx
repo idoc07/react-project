@@ -8,7 +8,7 @@ import {
   getMoviesByGenre,
   IMAGE_BASE_URL,
 } from '../services/tmdb';
-import { usePersonalList } from '../context/PersonalListContext';
+import { usePersonalList } from '../hooks/usePersonalList';
 import './SearchPage.css';
 
 export function SearchPage() {

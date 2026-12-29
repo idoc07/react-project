@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import type { SnackItem, SnackSize, SnackCategory } from '../types/snack';
-import { useSnacksCart } from '../context/SnacksCartContext';
-import { usePersonalList } from '../context/PersonalListContext';
+import { useSnacksCart } from '../hooks/useSnacksCart';
+import { usePersonalList } from '../hooks/usePersonalList';
 import './SnacksPage.css';
 
 const MENU_ITEMS: SnackItem[] = [

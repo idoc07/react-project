@@ -1,16 +1,8 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import type { Movie, PersonalListMovie } from '../types/movie';
+import { PersonalListContext } from '../hooks/usePersonalList';
 
 const STORAGE_KEY = 'my_personal_movie_list';
-
-interface PersonalListContextType {
-  personalList: PersonalListMovie[];
-  addMovie: (movie: Movie) => void;
-  removeMovie: (movieId: number) => void;
-  rateMovie: (movieId: number, rating: number | undefined) => void;
-}
-
-const PersonalListContext = createContext<PersonalListContextType | null>(null);
 
 export function PersonalListProvider({ children }: { children: ReactNode }) {
   const [personalList, setPersonalList] = useState<PersonalListMovie[]>(() => {
@@ -43,12 +35,4 @@ export function PersonalListProvider({ children }: { children: ReactNode }) {
       {children}
     </PersonalListContext.Provider>
   );
-}
-
-export function usePersonalList() {
-  const context = useContext(PersonalListContext);
-  if (!context) {
-    throw new Error('usePersonalList must be used within a PersonalListProvider');
-  }
-  return context;
 }
