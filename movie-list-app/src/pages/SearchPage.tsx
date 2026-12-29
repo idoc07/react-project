@@ -19,7 +19,7 @@ export function SearchPage() {
 
   const { personalList, addMovie, removeMovie } = usePersonalList();
   const navigate = useNavigate();
-  
+
   const urlQuery = searchParams.get('q') || '';
   const selectedGenreParam = searchParams.get('genre') || '';
   const selectedGenreId = selectedGenreParam ? Number(selectedGenreParam) : null;
@@ -52,7 +52,7 @@ export function SearchPage() {
     urlQuery && selectedGenreId
       ? results.filter((movie) => movie.genre_ids?.includes(selectedGenreId))
       : results;
-  
+
   const handleGenreChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newGenre = e.target.value;
     const nextParams = new URLSearchParams(searchParams);
@@ -66,9 +66,9 @@ export function SearchPage() {
     setSearchParams(nextParams);
   };
 
-  const watchMovieDetails = async (movieId: number) => {
+  const watchMovieDetails = (movieId: number) => {
     navigate(`/details/${movieId}`);
-  }
+  };
 
   const handleViewReviews = (movieId: number) => {
     navigate(`/details/${movieId}#reviews`);
@@ -116,14 +116,14 @@ export function SearchPage() {
           </select>
         </div>
       </div>
-      
+
       {loading ? (
         <p>Loading movies...</p>
-      ) : results.length === 0 ? (
+      ) : displayedMovies.length === 0 ? (
         <p>No movies found matching your criteria.</p>
       ) : (
         <div className='search-results'>
-          {results.map((movie) => {
+          {displayedMovies.map((movie) => {
             const isInList = personalList.some((item) => item.id === movie.id);
 
             return (
@@ -152,7 +152,7 @@ export function SearchPage() {
                     isInList ? 'remove-from-list-button' : 'add-to-list-button'
                   }
                   onClick={() =>
-                    (isInList ? removeMovie(movie.id) : addMovie(movie))
+                    isInList ? removeMovie(movie.id) : addMovie(movie)
                   }
                   title={
                     isInList
