@@ -53,6 +53,14 @@ export function Navbar() {
       <nav className='navbar-links'>
         <button
           type='button'
+          className={`nav-button ${location.pathname === '/snacks' ? 'active' : ''}`}
+          onClick={() => navigate('/snacks')}
+        >
+          🍿 Popcorn & Drinks
+        </button>
+
+        <button
+          type='button'
           className={`nav-button ${location.pathname === '/personal-list' ? 'active' : ''}`}
           onClick={() => navigate('/personal-list')}
         >

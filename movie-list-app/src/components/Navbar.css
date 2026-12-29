@@ -40,6 +40,12 @@
   min-width: 220px;
 }
 
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .nav-button.active {
   border-color: #646cff;
 }
