@@ -117,6 +117,7 @@ function SnackCard({
 export function SnacksPage() {
   const [activeCategory, setActiveCategory] = useState<'all' | SnackCategory>('all');
   const [selectedMovieId, setSelectedMovieId] = useState<string>('');
+  const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [confirmedMovieTitle, setConfirmedMovieTitle] = useState<string | null>(null);
 
   const { cart, totalItemsCount, totalPrice, addToCart, updateQuantity, clearCart } =
@@ -129,13 +130,15 @@ export function SnacksPage() {
       : MENU_ITEMS.filter((item) => item.category === activeCategory);
 
   const handleAdd = (item: SnackItem, size: SnackSize) => {
+    setOrderConfirmed(false);
     setConfirmedMovieTitle(null);
     addToCart(item, size);
   };
 
   const handleCheckout = () => {
     const chosenMovie = personalList.find((movie) => String(movie.id) === selectedMovieId);
-    setConfirmedMovieTitle(chosenMovie ? chosenMovie.title : 'your movie');
+    setConfirmedMovieTitle(chosenMovie ? chosenMovie.title : null);
+    setOrderConfirmed(true);
     clearCart();
   };
 
@@ -179,9 +182,10 @@ export function SnacksPage() {
         <aside className='cart-section'>
           <h3>Your Order ({totalItemsCount})</h3>
 
-          {confirmedMovieTitle && (
+          {orderConfirmed && (
             <div className='order-success'>
-              🎉 Order confirmed! Enjoy <strong>{confirmedMovieTitle}</strong>!
+              🎉 Order confirmed! Enjoy{' '}
+              {confirmedMovieTitle ? <strong>{confirmedMovieTitle}</strong> : 'your movie'}!
             </div>
           )}
 
