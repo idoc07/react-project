@@ -87,7 +87,6 @@ export function SearchPage() {
     return `Popular ${genreName} movies`;
   };
 
-
   return (
     <div className='search-page'>
       <title>{urlQuery ? `Search: ${urlQuery}` : 'Popular movies'}</title>

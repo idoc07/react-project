@@ -14,16 +14,14 @@ export function ReviewItem({ review }: Props) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const isLong = review.content.length > MAX_LENGTH;
+
   const displayedContent =
-    isExpanded || !isLong
-      ? review.content
-      : `${review.content.slice(0, MAX_LENGTH)}...`;
-  
-  const reviewDate = review.created_at
-    ? dayjs(review.created_at).format('DD/MM/YYYY')
-    : null;
-  
+    isExpanded || !isLong ? review.content : `${review.content.slice(0, MAX_LENGTH)}...`;
+
+  const reviewDate = review.created_at ? dayjs(review.created_at).format('DD/MM/YYYY') : null;
+
   const ratingValue = review.author_details?.rating;
+
   const reviewRating =
     ratingValue !== null && ratingValue !== undefined ? (
       <>
@@ -31,16 +29,16 @@ export function ReviewItem({ review }: Props) {
         <span className='star'>★</span>
       </>
     ) : null;
-  
+
   const reviewFacts = [
-    { className: 'review-date', value:  reviewDate},
-    { className: 'review-rating', value:  reviewRating},
+    { className: 'review-date', value: reviewDate },
+    { className: 'review-rating', value: reviewRating },
   ].filter((item) => Boolean(item.value));
 
   return (
     <div className='review'>
       <strong className='author-name'>{review.author}</strong>
-      
+
       {reviewFacts.length > 0 && (
         <div className='review-facts'>
           {reviewFacts.map((fact) => (

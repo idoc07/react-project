@@ -32,7 +32,6 @@ export function MovieDetailsPage() {
     }
   }, [loading, movie, hash]);
 
-
   if (loading) {
     return <div style={{ padding: '20px' }}>Loading details...</div>;
   }
@@ -49,7 +48,7 @@ export function MovieDetailsPage() {
   const runtime = movie.runtime
     ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
     : null;
-  
+
   const facts = [
     { className: 'release-date', value: releaseDate },
     { className: 'genres', value: genres },
@@ -57,7 +56,7 @@ export function MovieDetailsPage() {
   ].filter((item) => Boolean(item.value));
 
   const reviews = movie.reviews.results;
-  const savedMovie = personalList.find((m) => m.id === movie.id);
+  const savedMovie = personalList.find((movieFromList) => movieFromList.id === movie.id);
 
   return (
     <div className='movie-details-page'>
@@ -95,7 +94,7 @@ export function MovieDetailsPage() {
             ) : (
               <div>
                 <span className='user-rating'>
-                  Your rating: {savedMovie.userRating ? `${savedMovie.userRating} / 10` : 'Not yet rated'} 
+                  Your rating: {savedMovie.userRating ? `${savedMovie.userRating} / 10` : 'Not yet rated'}
                 </span>
                 <StarRating
                   rating={savedMovie.userRating}

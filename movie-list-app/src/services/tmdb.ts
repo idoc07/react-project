@@ -1,4 +1,4 @@
-import type { Movie, Review, MovieDetails, Genre } from "../types/movie";
+import type { Movie, MovieDetails, Genre } from "../types/movie";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -10,16 +10,7 @@ export const searchMovies = async (query: string): Promise<Movie[]> => {
     `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`
   );
   const data = await response.json();
-  console.log(data);
-  return data.results || [];
-};
-
-export const getMovieReviews = async (movieId: number): Promise<Review[]> => {
-  const response = await fetch(
-    `${BASE_URL}/movie/${movieId}/reviews?api_key=${API_KEY}`
-  );
-  const data = await response.json();
-  console.log(data);
+  console.log('searchMovies: ', data);
   return data.results || [];
 };
 
@@ -38,6 +29,7 @@ export const getPopularMovies = async (): Promise<Movie[]> => {
     `${BASE_URL}/movie/popular?api_key=${API_KEY}`
   );
   const data = await response.json();
+  console.log('getPopularMovies: ', data);
   return data.results || [];
 };
 
@@ -46,6 +38,7 @@ export const getGenres = async (): Promise<Genre[]> => {
     `${BASE_URL}/genre/movie/list?api_key=${API_KEY}`
   );
   const data = await response.json();
+  console.log('getGenres: ', data);
   return data.genres || [];
 };
 
@@ -54,5 +47,6 @@ export const getMoviesByGenre = async (genreId: number): Promise<Movie[]> => {
     `${BASE_URL}/discover/movie?api_key=${API_KEY}&with_genres=${genreId}&sort_by=popularity.desc`
   );
   const data = await response.json();
+  console.log('getMoviesByGenre: ', data);
   return data.results || [];
 };

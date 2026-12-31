@@ -17,10 +17,10 @@ export function SnacksCartProvider({ children }: { children: ReactNode }) {
   const addToCart = (item: SnackItem, size: SnackSize) => {
     const cartId = `${item.id}-${size}`;
     setCart((prev) => {
-      const existing = prev.find((c) => c.cartId === cartId);
+      const existing = prev.find((cartItem) => cartItem.cartId === cartId);
       if (existing) {
-        return prev.map((c) =>
-          c.cartId === cartId ? { ...c, quantity: c.quantity + 1 } : c
+        return prev.map((cartItem) =>
+          cartItem.cartId === cartId ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem
         );
       }
       return [
@@ -41,11 +41,7 @@ export function SnacksCartProvider({ children }: { children: ReactNode }) {
   const updateQuantity = (cartId: string, delta: number) => {
     setCart((prev) =>
       prev
-        .map((item) =>
-          item.cartId === cartId
-            ? { ...item, quantity: item.quantity + delta }
-            : item
-        )
+        .map((item) => item.cartId === cartId ? { ...item, quantity: item.quantity + delta } : item)
         .filter((item) => item.quantity > 0)
     );
   };
@@ -53,10 +49,8 @@ export function SnacksCartProvider({ children }: { children: ReactNode }) {
   const clearCart = () => setCart([]);
 
   const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.unitPrice * item.quantity,
-    0
-  );
+
+  const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
   return (
     <SnacksCartContext.Provider
